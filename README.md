@@ -1,10 +1,12 @@
-# GPU Dashboard
+# Compute Dashboard
 
 監控多台主機上的 GPU 使用率與顯示記憶體用量。FastAPI 從各節點收集資料，React 儀表板顯示最新數值。節點暫時無法連線時，畫面會保留上一次的數值並標示為 `STALE`。
 
+![Compute Dashboard 顯示兩台節點的 GPU 使用率與顯示記憶體用量](docs/dashboard.png)
+
 ## 啟動
 
-需要 Docker Compose，以及至少一台提供 `GET /metrics` 的 GPU 節點。
+需要 Docker Compose，以及至少一台執行 GPU Monitor 的 GPU 節點。Compute Dashboard 的後端會定期呼叫各節點的 `GET /metrics` 取得 GPU 狀態。[GPU Monitor 原始碼](https://github.com/suigetsu312/GPU-Monitor)
 
 1. 複製設定範本。
 
